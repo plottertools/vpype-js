@@ -1,0 +1,83 @@
+{
+  "name": "vpype-js",
+  "version": "0.1.0",
+  "description": "The plotter SVG toolkit: optimize, transform, and prepare SVGs for pen plotters. TypeScript port of vpype for browser and Node.js.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Antoine Beyeler and Maks Surguy + Fable",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plottertools/vpype-js.git"
+  },
+  "homepage": "https://github.com/plottertools/vpype-js#readme",
+  "bugs": {
+    "url": "https://github.com/plottertools/vpype-js/issues"
+  },
+  "keywords": [
+    "plotter",
+    "pen-plotter",
+    "svg",
+    "axidraw",
+    "vpype",
+    "optimization",
+    "generative-art"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./fonts": {
+      "import": {
+        "types": "./dist/fonts.d.ts",
+        "default": "./dist/fonts.js"
+      },
+      "require": {
+        "types": "./dist/fonts.d.cts",
+        "default": "./dist/fonts.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "vpype-js": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit",
+    "parity:setup": "bash scripts/fetch-vpype.sh",
+    "parity:baselines": "node tests/parity/generate-baselines.mjs"
+  },
+  "dependencies": {
+    "@rgrove/parse-xml": "^4.2.0",
+    "smol-toml": "^1.6.1",
+    "svgpath": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "eslint": "^9.17.0",
+    "publint": "^0.2.12",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

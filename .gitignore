@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# reference Python source (clone of https://github.com/abey79/vpype),
+# needed only to regenerate parity baselines, fonts and device configs
+vpype-master/
